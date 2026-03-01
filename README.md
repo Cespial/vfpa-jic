@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# VFPA — Viabilidad Financiera de Programas Academicos
 
-## Getting Started
+Herramienta de viabilidad financiera para el **Politecnico Colombiano Jaime Isaza Cadavid**. Automatiza el estudio de factibilidad de nuevos programas academicos con proyeccion a 24 semestres (12 anos), calculo de VPN, TIR, flujo de caja y analisis de sensibilidad.
 
-First, run the development server:
+**Live:** [vfpa-jic.vercel.app](https://vfpa-jic.vercel.app)
+
+## Funcionalidades
+
+- **Wizard de 7 pasos**: Plan de estudios, programa, matricula, personal administrativo, gastos indirectos, inversiones, calculo
+- **Motor de calculo puro** (9 modulos): Proyeccion de matricula con desercion, ingresos por matricula ajustados por IPC, costos docentes (planta, ocasional, catedra), costos administrativos, gastos indirectos, inversiones, flujo de caja, VPN/TIR, sensibilidad
+- **Dashboard interactivo de resultados**: Metricas financieras, veredicto de viabilidad, graficas de flujo de caja, ingresos vs costos, proyeccion estudiantil, tabla de sensibilidad (pesimista -25%, base, optimista +25%)
+- **Importacion de Excel**: Carga de plan de estudios desde hojas de calculo existentes con mapeo de columnas
+- **Exportacion**: Excel (workbook de 6 hojas via ExcelJS) y PDF profesional (jsPDF)
+- **Modo compatibilidad Excel**: Reproduce los calculos del modelo legacy en hoja de calculo para validacion cruzada
+- **100% client-side**: Sin backend ni base de datos — persistencia en localStorage via Zustand
+
+## Stack
+
+| Capa | Tecnologia |
+|------|-----------|
+| Framework | Next.js 16.1.6 (App Router) |
+| UI | React 19, Tailwind CSS v4, shadcn/ui (19 componentes Radix) |
+| State | Zustand 5 con persist middleware |
+| Graficas | Recharts 3.7 |
+| Validacion | Zod 4 |
+| Excel I/O | SheetJS (lectura) + ExcelJS (escritura) |
+| PDF | jsPDF + jspdf-autotable |
+| Testing | Vitest 4 + Testing Library |
+| Deploy | Vercel |
+
+## Desarrollo Local
 
 ```bash
+git clone https://github.com/Cespial/vfpa-jic.git
+cd vfpa-jic
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Datos de Referencia
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Datos estaticos actualizados anualmente en `src/data/`: escalas salariales, tarifas catedra, tarifas de matricula, salarios administrativos, catalogo de facultades, conceptos presupuestales y constantes del sistema (SMLMV = $1,423,500 COP, tasa social de descuento 12%).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Soporta tres sedes (Medellin, Rionegro, Apartado) y niveles de formacion desde Tecnica Profesional hasta Maestria.
